@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APJ Demand Gen Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#faf9f5;--surface:#f2f0e8;--ink:#16150f;--muted:#6e6a5f;--faint:#9a968b;--rule:#e2ded2;--accent:#9a5b3b;--warn:#8a6d1f;
+--display:"Instrument Serif",Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#100f0d;--surface:#191814;--ink:#f2f0e9;--muted:#a39e91;--faint:#777266;--rule:#2b2924;--accent:#c98b63;--warn:#c9a84a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);letter-spacing:-.011em}
+.wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+.mono{font-family:var(--mono);font-feature-settings:"tnum" 1}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.15;margin:0 0 6px}
+h3{font-family:var(--display);font-weight:400;font-size:1.65rem;line-height:1.15;margin:0}
+.lbl{font-size:.6875rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.lede{max-width:62ch;color:var(--muted);margin:22px 0 0;font-size:15.5px}
+.note{max-width:62ch;color:var(--faint);font-size:13px;margin:14px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:22px;margin:40px 0 0;padding:26px 0 0;border-top:1px solid var(--rule)}
+.summary div p{margin:0}
+.summary .n{font-family:var(--display);font-size:2.1rem;line-height:1}
+.summary .k{font-size:11.5px;color:var(--faint);margin-top:6px;line-height:1.45}
+section{margin-top:64px}
+.acct{border:1px solid var(--rule);border-radius:2px;padding:26px;margin-top:18px;background:var(--bg)}
+.acct.tA{border-left:3px solid var(--accent)}
+.acct.tB{border-left:3px solid var(--rule)}
+.acct.tC{opacity:.78}
+.acct header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.idx{font-size:11px;color:var(--faint);display:block;margin-bottom:8px}
+.meta{font-size:12.5px;color:var(--faint);margin:7px 0 0}
+.scorebox{text-align:right;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.tier{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.tier.tA{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.score{font-family:var(--display);font-size:2rem;line-height:1}
+.verified{font-size:11px;color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+table.signals{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+table.signals th{text-align:left;font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding:0 10px 8px 0;border-bottom:1px solid var(--rule)}
+table.signals td{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.dim{color:var(--muted);white-space:nowrap;font-size:12px;width:150px}
+td.claim{color:var(--ink);line-height:1.55}
+.src{display:block;margin-top:6px;font-size:11px;color:var(--faint);font-family:var(--mono)}
+td.num{text-align:right;white-space:nowrap;width:1%;color:var(--muted);font-size:12px}
+td.val{color:var(--ink);font-weight:500}
+.conf{display:inline-block;width:20px;height:20px;line-height:19px;text-align:center;border-radius:50%;border:1px solid var(--rule);font-size:10.5px;font-family:var(--mono)}
+.conf.cA{border-color:var(--accent);color:var(--accent)}
+.conf.cC{color:var(--faint)}
+.playbox{margin-top:22px;padding-left:18px;border-left:2px solid var(--accent)}
+.premise{margin:0 0 14px;font-size:13.5px;color:var(--muted);max-width:68ch}
+.playbox ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.playbox li{display:flex;gap:14px;font-size:13.5px;line-height:1.55;max-width:72ch}
+.step{color:var(--faint);font-size:10.5px;padding-top:3px;flex-shrink:0}
+.avoid{margin:16px 0 0;font-size:12.5px;color:var(--faint);max-width:68ch}
+.avoid b{color:var(--muted);font-weight:500}
+footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule);font-size:12px;color:var(--faint);max-width:70ch}
+@media(max-width:620px){td.dim{width:auto}table.signals thead{display:none}
+table.signals td{display:block;border:none;padding:3px 0}
+table.signals tr{display:block;border-bottom:1px solid var(--rule);padding:12px 0}
+td.num{display:inline-block!important;width:auto;margin-right:12px}}
+</style></head><body><div class="wrap">
+
+<p class="lbl">Agentic play · 2026-11-21</p>
+<h1>APJ data platform<br>top-of-funnel qualification</h1>
+<p class="lede">Ten accounts across ANZ, Japan, Korea, India and Southeast Asia, researched from public sources, scored against a written rubric, and matched to a message architecture driven by whichever signal actually fired.</p>
+<p class="note">Every signal below carries its own source and date. Nothing here came from a vendor CRM, a purchased list, or a model's memory: each item was retrieved and is checkable. Signals that could not be sourced were left out rather than softened.</p>
+
+<div class="summary">
+  <div><p class="n">2</p><p class="k">Tier A — act now</p></div>
+  <div><p class="n">1</p><p class="k">Tier B — nurture</p></div>
+  <div><p class="n">7</p><p class="k">Tier C — hold</p></div>
+  <div><p class="n">7</p><p class="k">carrying a flag — read before touching</p></div>
+  <div><p class="n">23</p><p class="k">signals, each with a source and a date</p></div>
+</div>
+
+<section>
+  <p class="lbl">How the score works</p>
+  <h2>Strength &times; confidence &times; decay</h2>
+  <p class="lede">Each signal is scored 0&ndash;3 for strength, multiplied by how much its source can be trusted (primary 1.0, trade press 0.7, aggregator or inference 0.35), then discounted by age (full value under six months, a quarter of it beyond two years).</p>
+  <p class="lede">Tier A additionally requires at least one primary source. A high score built entirely on trade press and inference is a hypothesis, not a qualified account &mdash; so it is capped at Tier B and flagged. That rule is what stops a play like this burning a market on a rumour.</p>
+</section>
+
+<section>
+  <p class="lbl">Scored accounts</p>
+  
+        <article class="acct tA">
+          <header>
+            <div class="who">
+              <span class="mono idx">01</span>
+              <h3>Indian Bank</h3>
+              <p class="meta">India · Financial services</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tA">Tier A</span>
+              <span class="score mono">9.00</span>
+              <span class="verified mono">9.00 verified</span>
+            </div>
+          </header>
+          <div class="chips">
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Open tender (GEM/2026/B/7823086) for an on-premise data privacy governance and compliance platform. The tender states the bank is establishing an Enterprise Data Lakehouse.
+                <span class="src">Indian Bank procurement portal — tender document · 2026-07</span></td>
+              <td class="num"><span class="conf cA">A</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">3.00</td>
+            </tr><tr>
+              <td class="dim">Regulatory clock</td>
+              <td class="claim">DPDP consent-manager framework goes live around 13 Nov 2026; full compliance due 13 May 2027. A dated deadline inside the buying window.
+                <span class="src">DPDP Rules notification · 2026-11</span></td>
+              <td class="num"><span class="conf cA">A</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">3.00</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">The tender itself is the entry point — a named procurement route with a stated requirement, rather than a cold approach to an unknown owner.
+                <span class="src">Same tender document · 2026-07</span></td>
+              <td class="num"><span class="conf cA">A</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">3.00</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tB">
+          <header>
+            <div class="who">
+              <span class="mono idx">02</span>
+              <h3>Hyundai Motor Group</h3>
+              <p class="meta">Korea · Automotive</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tB">Tier B</span>
+              <span class="score mono">5.60</span>
+              <span class="verified mono">5.60 verified</span>
+            </div>
+          </header>
+          <div class="chips">
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Roughly ₩9tn committed to a Saemangeum AI data centre, with five group affiliates formally participating.
+                <span class="src">Korea JoongAng Daily · 2026-07</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">2.10</td>
+            </tr><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">Stated purpose is to collect and train on large data volumes for autonomous and physical AI. The governance and lineage layer that implies is not mentioned anywhere in the announcement.
+                <span class="src">Korea JoongAng Daily — company statement · 2026-07</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">2.10</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">Five named affiliates give five possible doors, but no individual owner is identified publicly.
+                <span class="src">Korea JoongAng Daily · 2026-07</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">1.40</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tA">
+          <header>
+            <div class="who">
+              <span class="mono idx">03</span>
+              <h3>Grab</h3>
+              <p class="meta">Singapore / SEA · Mobility &amp; fintech</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tA">Tier A</span>
+              <span class="score mono">5.15</span>
+              <span class="verified mono">4.80 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Verify before outreach</span>
+            <span class="chip">Ambition versus governance</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">Grab's head of data and analytics names data quality and evaluation as ongoing challenges — in a Singapore EDB publication, in their own words.
+                <span class="src">Singapore EDB, 'AI in Southeast Asia: An era of opportunity' (Feb 2026) · 2026-02</span></td>
+              <td class="num"><span class="conf cA">A</span></td>
+              <td class="num mono">&times;0.80</td>
+              <td class="num mono val">2.40</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">A named function and a publicly stated problem. The opener writes itself and does not have to guess at the pain.
+                <span class="src">Same EDB report · 2026-02</span></td>
+              <td class="num"><span class="conf cA">A</span></td>
+              <td class="num mono">&times;0.80</td>
+              <td class="num mono val">2.40</td>
+            </tr><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Described as an AI-first super app with a long-running data practice. No specific platform decision found in public sources.
+                <span class="src">Secondary trade coverage · 2026-06</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.35</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Ambition versus governance</p>
+            <p class="premise">They have said publicly what they want to build. The data foundation that implies is unstated — and usually unbuilt.</p>
+            <ol><li><span class="mono step">01</span>Quote their own public words back, accurately, and ask the follow-on question the quote raises.</li><li><span class="mono step">02</span>Benchmark: enterprise AI investment in India grew 119% year-on-year while only 22% of enterprises had governance to match. Ask where they sit.</li><li><span class="mono step">03</span>Offer the one artefact that answers it — a readiness read on a single use case.</li></ol>
+            <p class="avoid"><b>Do not:</b> Do not tell them they have a problem. Ask the question their own statement already raises.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">04</span>
+              <h3>Naver</h3>
+              <p class="meta">Korea · Internet</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">2.80</span>
+              <span class="verified mono">2.10 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Could reach Tier B if verified</span>
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">AI factory with Brookfield as exclusive capital partner (raising up to $9bn) and a $1bn Nvidia investment; Sejong site expanding 55MW → 200MW.
+                <span class="src">Korea Invest Insights / Asia Business Daily · 2026-07</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">2.10</td>
+            </tr><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">Operates its own models and infrastructure. Capability is in-house; a platform sale has low odds regardless of spend.
+                <span class="src">Inference from coverage, not a stated position · 2026-07</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.35</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">No reachable owner identified. Likely routed through an existing hyperscaler relationship.
+                <span class="src">Inference · 2026-07</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.35</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">05</span>
+              <h3>Commonwealth Bank of Australia</h3>
+              <p class="meta">ANZ · Financial services</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">2.10</span>
+              <span class="verified mono">2.10 verified</span>
+            </div>
+          </header>
+          <div class="chips">
+            <span class="chip">Ambition versus governance</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">Stated intent to use the migrated data more intelligently, with unlock work continuing through 2026 as AI demand ramps.
+                <span class="src">iTnews · 2026-06</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">1.40</td>
+            </tr><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Completed migration of its enterprise data platform and core banking to AWS — over 61,000 pipelines, delivered with HCLTech. Displacement is closed; this is now an unlock conversation, not a migration one.
+                <span class="src">iTnews · 2025-09</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;0.50</td>
+              <td class="num mono val">0.70</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Ambition versus governance</p>
+            <p class="premise">They have said publicly what they want to build. The data foundation that implies is unstated — and usually unbuilt.</p>
+            <ol><li><span class="mono step">01</span>Quote their own public words back, accurately, and ask the follow-on question the quote raises.</li><li><span class="mono step">02</span>Benchmark: enterprise AI investment in India grew 119% year-on-year while only 22% of enterprises had governance to match. Ask where they sit.</li><li><span class="mono step">03</span>Offer the one artefact that answers it — a readiness read on a single use case.</li></ol>
+            <p class="avoid"><b>Do not:</b> Do not tell them they have a problem. Ask the question their own statement already raises.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">06</span>
+              <h3>Sea Group</h3>
+              <p class="meta">Singapore / SEA · Internet &amp; e-commerce</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">1.75</span>
+              <span class="verified mono">0.00 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Could reach Tier B if verified</span>
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Sailor2 model reportedly trained on 400bn Southeast Asian language tokens, drawing on 400m+ annual active users.
+                <span class="src">Secondary trade coverage · 2026-06</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.70</td>
+            </tr><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">A data flywheel at that scale implies governance load, but nothing public states it is a constraint.
+                <span class="src">Inference from secondary coverage · 2026-06</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.70</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">No named owner found.
+                <span class="src">Inference · 2026-06</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.35</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">07</span>
+              <h3>DBS Bank</h3>
+              <p class="meta">Singapore · Financial services</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">1.75</span>
+              <span class="verified mono">0.00 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Could reach Tier B if verified</span>
+            <span class="chip">Ambition versus governance</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Ambition / readiness gap</td>
+              <td class="claim">An estimated SGD 1bn in annual AI-generated value. The figure is an outside estimate, not a DBS disclosure.
+                <span class="src">Digital in Asia (estimate) · 2026-08</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.70</td>
+            </tr><tr>
+              <td class="dim">Entry point</td>
+              <td class="claim">A mature data organisation exists; no specific opening identified.
+                <span class="src">Inference · 2026-08</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.70</td>
+            </tr><tr>
+              <td class="dim">Regulatory clock</td>
+              <td class="claim">MAS expectations on model governance apply, but no dated deadline is driving a decision.
+                <span class="src">General regulatory context · 2026-08</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">0.35</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Ambition versus governance</p>
+            <p class="premise">They have said publicly what they want to build. The data foundation that implies is unstated — and usually unbuilt.</p>
+            <ol><li><span class="mono step">01</span>Quote their own public words back, accurately, and ask the follow-on question the quote raises.</li><li><span class="mono step">02</span>Benchmark: enterprise AI investment in India grew 119% year-on-year while only 22% of enterprises had governance to match. Ask where they sit.</li><li><span class="mono step">03</span>Offer the one artefact that answers it — a readiness read on a single use case.</li></ol>
+            <p class="avoid"><b>Do not:</b> Do not tell them they have a problem. Ask the question their own statement already raises.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">08</span>
+              <h3>Westpac</h3>
+              <p class="meta">ANZ · Financial services</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">1.05</span>
+              <span class="verified mono">0.00 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Single signal — needs corroboration</span>
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">An 'Adapt' programme reportedly consolidating 285 systems onto Azure. Strong if true — but found only on a single low-authority site.
+                <span class="src">tech-insider.org (unverified) · 2026-05</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;1.00</td>
+              <td class="num mono val">1.05</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">09</span>
+              <h3>Woolworths Group</h3>
+              <p class="meta">ANZ · Retail</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">0.56</span>
+              <span class="verified mono">0.00 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Single signal — needs corroboration</span>
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Reported migration of 90% of data to Google Cloud, with self-service analytics up threefold. No primary source located.
+                <span class="src">Market research report (unverified) · 2026-01</span></td>
+              <td class="num"><span class="conf cC">C</span></td>
+              <td class="num mono">&times;0.80</td>
+              <td class="num mono val">0.56</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+        <article class="acct tC">
+          <header>
+            <div class="who">
+              <span class="mono idx">10</span>
+              <h3>Sumitomo Mitsui Card Company</h3>
+              <p class="meta">Japan · Financial services</p>
+            </div>
+            <div class="scorebox">
+              <span class="tier tC">Tier C</span>
+              <span class="score mono">0.35</span>
+              <span class="verified mono">0.35 verified</span>
+            </div>
+          </header>
+          <div class="chips"><span class="chip warn">Single signal — needs corroboration</span>
+            <span class="chip">Post-decision unlock</span>
+          </div>
+          <table class="signals">
+            <thead><tr><th>Dimension</th><th>Signal</th><th>Conf</th><th>Decay</th><th>Value</th></tr></thead>
+            <tbody><tr>
+              <td class="dim">Platform event</td>
+              <td class="claim">Licensed Hyundai Card's UNIVERSE AI platform. A real decision, but two years old — any window it opened has closed.
+                <span class="src">Finopotamus · 2024-10</span></td>
+              <td class="num"><span class="conf cB">B</span></td>
+              <td class="num mono">&times;0.25</td>
+              <td class="num mono val">0.35</td>
+            </tr></tbody>
+          </table>
+          <div class="playbox">
+            <p class="lbl">Sequence · Post-decision unlock</p>
+            <p class="premise">They have already chosen a platform. Displacement is closed; the open question is what the migration actually bought them.</p>
+            <ol><li><span class="mono step">01</span>Open on the decision itself and ask what it unlocked, not what it cost. Nobody else is asking the second question.</li><li><span class="mono step">02</span>Send one peer example of the gap between a completed migration and usable governed data. No pitch.</li><li><span class="mono step">03</span>Offer a narrow, dated working session on one workload — not a capability overview.</li></ol>
+            <p class="avoid"><b>Do not:</b> Never imply the platform choice was wrong. The person reading it probably made it.</p>
+          </div>
+        </article>
+</section>
+
+<footer>
+  Built as an interview artefact for the Databricks APJ demand gen S&amp;O role.
+  No Databricks data, systems or customer information was used &mdash; every signal
+  is public and sourced. Scoring logic is in <span class="mono">build.py</span>,
+  the rubric in <span class="mono">rubric.md</span>, and the measurement and
+  A/B design in <span class="mono">measurement.md</span>.
+</footer>
+</div></body></html>

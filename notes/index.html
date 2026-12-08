@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"> <script>
+    document.documentElement.classList.add("js");
+  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notes — Lindsay Park</title><meta name="description" content="Teardowns, field notes and working-with-AI write-ups from Lindsay Park, strategy and operations, Singapore."><link rel="canonical" href="https://lindsaypark18.github.io/notes/"><meta property="og:type" content="website"><meta property="og:title" content="Notes — Lindsay Park"><meta property="og:description" content="Teardowns, field notes and working-with-AI write-ups from Lindsay Park, strategy and operations, Singapore."><meta property="og:url" content="https://lindsaypark18.github.io/notes/"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='3' font-size='24' font-family='Georgia,serif'%3ELP%3C/text%3E%3C/svg%3E"> <link rel="stylesheet" href="/_astro/demand-gen.tjCLXuee.css"><body class="min-h-screen antialiased"> <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">Skip to content</a> <header class="sticky top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-md"> <div class="mx-auto flex max-w-5xl items-center justify-between gap-5 px-6 py-4 sm:px-10"> <a href="/" aria-label="Lindsay Park, home" class="display shrink-0 text-lg tracking-tight transition-opacity hover:opacity-70">  <span class="sm:hidden">LP</span> <span class="hidden sm:inline">Lindsay Park</span> </a> <nav aria-label="Primary"> <ul class="flex items-center gap-4 sm:gap-7"> <li> <a href="/#work" class="text-[13px] text-muted transition-colors hover:text-ink"> Work </a> </li><li> <a href="/lab/" class="text-[13px] text-muted transition-colors hover:text-ink"> AI Lab </a> </li><li> <a href="/#about" class="text-[13px] text-muted transition-colors hover:text-ink"> About </a> </li><li> <a href="/#contact" class="text-[13px] text-muted transition-colors hover:text-ink"> Contact </a> </li> </ul> </nav> </div> </header> <main id="main">  <section class="mx-auto max-w-5xl px-6 pb-16 pt-20 sm:px-10 sm:pt-28"> <p class="label mb-8">Notes</p> <h1 class="display max-w-3xl text-[2.5rem] leading-[1.08] sm:text-[4rem]">
+Thinking out loud, in public, on purpose.
+</h1> <p class="mt-8 max-w-xl text-[15px] leading-[1.7] text-muted">
+Three kinds of thing: product teardowns, short field notes from working
+      across markets, and write-ups of what I'm actually running with AI. No
+      client material, ever — only what's publicly observable or mine.
+</p> </section> <section class="border-t border-rule"> <div class="mx-auto max-w-5xl px-6 py-10 sm:px-10"> <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter notes"> <button class="seg" type="button" role="tab" data-filter="All" aria-selected="true"> All </button> </div> <div class="mt-10 divide-y divide-rule border-t border-rule">  </div> <p id="notes-empty" hidden class="py-14 text-center text-[14px] text-faint">
+Nothing filed under that yet.
+</p> </div> </section>  </main> <footer class="border-t border-rule"> <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-10"> <p>&copy; 2026 Lindsay Park &middot; Singapore</p> <p class="max-w-md text-balance">
+Client names and figures on this site are disguised or stated as ranges where
+      the underlying work is confidential.
+</p> </div> </footer> <script>
+      // Reveal sections as they enter the viewport. Purely decorative:
+      // the `js` class is only set when this script runs, so with JS off
+      // or blocked everything stays visible.
+      (function () {
+        var targets = document.querySelectorAll("[data-reveal]");
+        if (!("IntersectionObserver" in window) || !targets.length) {
+          document.documentElement.classList.remove("js");
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+        );
+        targets.forEach(function (t) {
+          io.observe(t);
+        });
+      })();
+    </script> </body> </html> <script>
+  (function () {
+    var tabs = document.querySelectorAll("[data-filter]");
+    var items = document.querySelectorAll("[data-kind]");
+    var empty = document.getElementById("notes-empty");
+    if (!tabs.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var want = tab.getAttribute("data-filter");
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        var shown = 0;
+        items.forEach(function (item) {
+          var match = want === "All" || item.getAttribute("data-kind") === want;
+          item.hidden = !match;
+          if (match) shown++;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      });
+    });
+  })();
+</script>

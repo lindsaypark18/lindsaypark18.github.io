@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"> <script>
+    document.documentElement.classList.add("js");
+  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APJ demand gen dashboard — Lindsay Park</title><meta name="description" content="An agentic demand gen dashboard for APJ Sales Development, built by Lindsay Park on practice data. An agent flags what needs a decision, a person approves, and every number opens its SQL."><link rel="canonical" href="https://lindsaypark18.github.io/lab/demand-gen-dashboard/"><meta property="og:type" content="website"><meta property="og:title" content="APJ demand gen dashboard — Lindsay Park"><meta property="og:description" content="An agentic demand gen dashboard for APJ Sales Development, built by Lindsay Park on practice data. An agent flags what needs a decision, a person approves, and every number opens its SQL."><meta property="og:url" content="https://lindsaypark18.github.io/lab/demand-gen-dashboard/"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='3' font-size='24' font-family='Georgia,serif'%3ELP%3C/text%3E%3C/svg%3E"> <link rel="stylesheet" href="/_astro/demand-gen.tjCLXuee.css">
+<link rel="stylesheet" href="/_astro/demand-gen-dashboard.fpHYXxWq.css"><body class="min-h-screen antialiased"> <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">Skip to content</a> <header class="sticky top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-md"> <div class="mx-auto flex max-w-5xl items-center justify-between gap-5 px-6 py-4 sm:px-10"> <a href="/" aria-label="Lindsay Park, home" class="display shrink-0 text-lg tracking-tight transition-opacity hover:opacity-70">  <span class="sm:hidden">LP</span> <span class="hidden sm:inline">Lindsay Park</span> </a> <nav aria-label="Primary"> <ul class="flex items-center gap-4 sm:gap-7"> <li> <a href="/#work" class="text-[13px] text-muted transition-colors hover:text-ink"> Work </a> </li><li> <a href="/lab/" class="text-[13px] text-muted transition-colors hover:text-ink"> AI Lab </a> </li><li> <a href="/#about" class="text-[13px] text-muted transition-colors hover:text-ink"> About </a> </li><li> <a href="/#contact" class="text-[13px] text-muted transition-colors hover:text-ink"> Contact </a> </li> </ul> </nav> </div> </header> <main id="main">  <div class="dg mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-8 sm:pt-12">  <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5"> <div class="min-w-0"> <a href="/lab/" class="label transition-opacity hover:opacity-60">&larr;&nbsp; AI Lab</a> <h1 class="display mt-5 text-[2rem] leading-[1.05] sm:text-[2.9rem]">APJ demand gen programs</h1> <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted"> <span>Sales Development · ANZ, ASEAN, India, Japan, Korea</span> <span class="mono text-faint">1 Sept – 1 Dec 2026</span> <span class="chip dg-warnchip">Practice data</span> </p> </div> <button type="button" class="dg-play" id="dg-play"> <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
+Play the 60-second tour
+</button> </header>  <section class="dg-kpis mt-8" data-tour="t-kpi" aria-label="Headline numbers"> <div class="dg-tile dg-hero"> <p class="dg-k">Accounts that reached a held meeting</p> <p class="dg-v">68<span>%</span></p> <p class="dg-s">The number that matters. Counts companies, not contacts.</p> </div> <div class="dg-tile"> <p class="dg-k">Accounts in play</p> <p class="dg-v">150</p> <p class="dg-s">2,284 contacts in sequences</p> </div> <div class="dg-tile"> <p class="dg-k">Reply rate</p> <p class="dg-v">17.9<span>%</span></p> <p class="dg-s">across six sequences</p> </div> <div class="dg-tile"> <p class="dg-k">Meetings held</p> <p class="dg-v">184<span class="dg-of"> / 263</span></p> <div class="dg-spark" aria-label="Held meetings by month"> <div><b><i style="height:71%" title="55 held"></i></b><span>Sept</span></div><div><b><i style="height:100%" title="77 held"></i></b><span>Oct</span></div><div><b><i style="height:68%" title="52 held"></i></b><span>Nov</span></div> </div> </div> </section>  <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12"> <section class="dg-panel lg:col-span-8" data-tour="t-agent" aria-labelledby="agent-h"> <div class="dg-ph"> <h2 id="agent-h"> <span class="dg-dot" aria-hidden="true"></span>
+Agent · <span id="dg-pending" class="mono">5</span> decisions waiting
+</h2> <p class="mono text-[11px] text-faint">6 checks · 5 tables · ran 1 Dec</p> </div> <ul class="dg-finds"> <li class="dg-find k-act" data-id="seq-s4-japan" data-tour="t-f-seq-s4-japan"> <div class="dg-fmain"> <p class="dg-kind">Act now<span class="dg-state" hidden></span></p> <h3>Pause S4 (Executive briefing invite · 5-step) in Japan</h3> <p class="dg-fnum"><b class="mono">2.1%</b> reply rate in Japan, vs 10.9% for Japan&#39;s other sequences</p> <details class="dg-more"> <summary>Why, and the SQL</summary> <p><b>Why.</b> Japan replies less to every sequence, so a low number there is normal. S4 is different: it gets 19% of Japan&#39;s own baseline while doing well everywhere else. That points at this sequence in this market, not at the market.</p> <p><b>Do this.</b> Pause S4 for Japan contacts and ask the Japan team what is wrong with the approach: the offer, the language, or the seniority it targets. Keep it running elsewhere.</p> <pre class="mono">WITH enrolments AS (
+  SELECT t.contact_id, t.sequence_id, a.market, MAX(t.replied) AS replied
+  FROM touches t
+  JOIN contacts c ON c.contact_id = t.contact_id
+  JOIN accounts a ON a.account_id = c.account_id
+  GROUP BY t.contact_id, t.sequence_id, a.market
+)
+SELECT e.sequence_id, s.name, e.market,
+       COUNT(*) AS enrolments, SUM(e.replied) AS replied
+FROM enrolments e JOIN sequences s ON s.sequence_id = e.sequence_id
+GROUP BY e.sequence_id, s.name, e.market
+ORDER BY e.sequence_id, e.market</pre> </details> </div> <div class="dg-acts"> <button type="button" class="dg-btn dg-approve" data-act="approved">Approve</button> <button type="button" class="dg-btn dg-dismiss" data-act="dismissed">Dismiss</button> </div> </li><li class="dg-find k-watch" data-id="no-show" data-tour="t-f-no-show"> <div class="dg-fmain"> <p class="dg-kind">Watch<span class="dg-state" hidden></span></p> <h3>No-shows in Japan and India are hiding behind booked meetings</h3> <p class="dg-fnum"><b class="mono">34.5%</b> of Japan&#39;s booked meetings never happened (all markets: 17.1%)</p> <details class="dg-more"> <summary>Why, and the SQL</summary> <p><b>Why.</b> Count booked meetings and Japan and India look healthy. Count meetings that actually happened and they drop. Any report, and any AI tool asked about &#39;meetings&#39;, will give a different answer depending on that one definition.</p> <p><b>Do this.</b> Define a meeting as status = &#39;held&#39; everywhere: in reporting, in Genie&#39;s instructions, and in how SDRs are measured. Then add a confirmation step the day before for Japan and India and see if no-shows fall.</p> <pre class="mono">WITH enrolments AS (
+  SELECT t.contact_id, t.sequence_id, a.market, MAX(t.replied) AS replied
+  FROM touches t
+  JOIN contacts c ON c.contact_id = t.contact_id
+  JOIN accounts a ON a.account_id = c.account_id
+  GROUP BY t.contact_id, t.sequence_id, a.market
+),
+mtg AS (
+  SELECT a.market,
+         COUNT(*) AS booked,
+         SUM(CASE WHEN m.status = &#39;held&#39;    THEN 1 ELSE 0 END) AS held,
+         SUM(CASE WHEN m.status = &#39;no_show&#39; THEN 1 ELSE 0 END) AS no_show
+  FROM meetings m
+  JOIN contacts c ON c.contact_id = m.contact_id
+  JOIN accounts a ON a.account_id = c.account_id
+  GROUP BY a.market
+)
+SELECT e.market,
+       COUNT(*)       AS enrolments,
+       SUM(e.replied) AS replied,
+       m.booked, m.held, m.no_show
+FROM enrolments e JOIN mtg m ON m.market = e.market
+GROUP BY e.market, m.booked, m.held, m.no_show
+ORDER BY e.market</pre> </details> </div> <div class="dg-acts"> <button type="button" class="dg-btn dg-approve" data-act="approved">Approve</button> <button type="button" class="dg-btn dg-dismiss" data-act="dismissed">Dismiss</button> </div> </li><li class="dg-find k-watch" data-id="ab-s2" data-tour="t-f-ab-s2"> <div class="dg-fmain"> <p class="dg-kind">Watch<span class="dg-state" hidden></span></p> <h3>Don&#39;t ship variant B of S2 yet</h3> <p class="dg-fnum"><b class="mono">+34%</b> lift for variant B, but p = 0.17, so it could be luck</p> <details class="dg-more"> <summary>Why, and the SQL</summary> <p><b>Why.</b> B looks 34% better, which passes the first half of the decision rule. It fails the second half: a gap this size on about 177 contacts per arm happens by luck roughly 17% of the time.</p> <p><b>Do this.</b> Keep the test running. At the current split it needs roughly twice the contacts per arm before the result can be trusted. Decide now what you&#39;ll do if it still isn&#39;t significant then: keep the simpler variant.</p> <pre class="mono">WITH enrolments AS (
+  SELECT contact_id, variant, MAX(replied) AS replied
+  FROM touches
+  WHERE sequence_id = &#39;S2&#39;
+  GROUP BY contact_id, variant
+)
+SELECT variant, COUNT(*) AS enrolments, SUM(replied) AS replied
+FROM enrolments
+GROUP BY variant
+ORDER BY variant</pre> </details> </div> <div class="dg-acts"> <button type="button" class="dg-btn dg-approve" data-act="approved">Approve</button> <button type="button" class="dg-btn dg-dismiss" data-act="dismissed">Dismiss</button> </div> </li><li class="dg-find k-opportunity" data-id="best-s6-japan" data-tour="t-f-best-s6-japan"> <div class="dg-fmain"> <p class="dg-kind">Opportunity<span class="dg-state" hidden></span></p> <h3>S6 (Partner co-sell · SI-led) is working in Japan</h3> <p class="dg-fnum"><b class="mono">1.9×</b> the reply rate of Japan&#39;s other sequences</p> <details class="dg-more"> <summary>Why, and the SQL</summary> <p><b>Why.</b> It gets 1.9× the reply rate of other sequences in the same market, on a sample big enough to take seriously.</p> <p><b>Do this.</b> Find out what&#39;s different before copying it: the message, the timing, or who it&#39;s sent to. If it&#39;s the message, test it in a second market next.</p> <pre class="mono">WITH enrolments AS (
+  SELECT t.contact_id, t.sequence_id, a.market, MAX(t.replied) AS replied
+  FROM touches t
+  JOIN contacts c ON c.contact_id = t.contact_id
+  JOIN accounts a ON a.account_id = c.account_id
+  GROUP BY t.contact_id, t.sequence_id, a.market
+)
+SELECT e.sequence_id, s.name, e.market,
+       COUNT(*) AS enrolments, SUM(e.replied) AS replied
+FROM enrolments e JOIN sequences s ON s.sequence_id = e.sequence_id
+GROUP BY e.sequence_id, s.name, e.market
+ORDER BY e.sequence_id, e.market</pre> </details> </div> <div class="dg-acts"> <button type="button" class="dg-btn dg-approve" data-act="approved">Approve</button> <button type="button" class="dg-btn dg-dismiss" data-act="dismissed">Dismiss</button> </div> </li><li class="dg-find k-hygiene" data-id="missing-seniority" data-tour="t-f-missing-seniority"> <div class="dg-fmain"> <p class="dg-kind">Fix the data<span class="dg-state" hidden></span></p> <h3>52 contacts have no seniority</h3> <p class="dg-fnum"><b class="mono">52</b> contacts missing seniority (of 1147)</p> <details class="dg-more"> <summary>Why, and the SQL</summary> <p><b>Why.</b> Anything that routes or scores by seniority silently skips these people, or puts them in the wrong sequence.</p> <p><b>Do this.</b> Fill them from the CRM or enrichment before the next scoring run, and add a check so new imports can&#39;t arrive blank.</p> <pre class="mono">SELECT COUNT(*) AS contacts,
+       SUM(CASE WHEN seniority IS NULL THEN 1 ELSE 0 END) AS missing_seniority
+FROM contacts</pre> </details> </div> <div class="dg-acts"> <button type="button" class="dg-btn dg-approve" data-act="approved">Approve</button> <button type="button" class="dg-btn dg-dismiss" data-act="dismissed">Dismiss</button> </div> </li> </ul> </section> <section class="dg-panel self-start lg:col-span-4" data-tour="t-funnel" aria-labelledby="funnel-h"> <div class="dg-ph"><h2 id="funnel-h">By market</h2></div> <div class="dg-mkts"> <div class="dg-mhead"><span></span><span>Reply rate</span><span>No-show</span></div> <div class="dg-mrow"> <span class="text-[13px]">ANZ</span> <span class="dg-bar"><i style="width:94.80519480519479%"></i><em class="mono">21.9%</em></span> <span class="mono text-[12.5px] text-muted">10.7%</span> </div><div class="dg-mrow"> <span class="text-[13px]">ASEAN</span> <span class="dg-bar"><i style="width:80.95238095238095%"></i><em class="mono">18.7%</em></span> <span class="mono text-[12.5px] text-muted">0%</span> </div><div class="dg-mrow"> <span class="text-[13px]">India</span> <span class="dg-bar"><i style="width:100%"></i><em class="mono">23.1%</em></span> <span class="mono text-[12.5px] dg-bad">26.5%</span> </div><div class="dg-mrow"> <span class="text-[13px]">Japan</span> <span class="dg-bar"><i style="width:39.39393939393939%"></i><em class="mono">9.1%</em></span> <span class="mono text-[12.5px] dg-bad">34.5%</span> </div><div class="dg-mrow"> <span class="text-[13px]">Korea</span> <span class="dg-bar"><i style="width:74.02597402597402%"></i><em class="mono">17.1%</em></span> <span class="mono text-[12.5px] text-muted">16.4%</span> </div> </div> <p class="dg-note">
+Red no-show = more than 1.5× the all-market rate (17.1%).
+          “Meeting” means held, never just booked.
+</p> </section> </div>  <section class="dg-panel mt-4" data-tour="t-grid" aria-labelledby="grid-h"> <div class="dg-ph"> <h2 id="grid-h">Reply rate · sequence × market</h2> <p class="dg-legend"> <span><i class="lb"></i>below its market</span> <span><i class="lg"></i>above its market</span> <span><i class="lf"></i>agent flag</span> </p> </div> <div class="dg-scroll"> <table class="dg-grid"> <thead> <tr><th scope="col">Sequence</th><th scope="col" class="num">ANZ</th><th scope="col" class="num">ASEAN</th><th scope="col" class="num">India</th><th scope="col" class="num">Japan</th><th scope="col" class="num">Korea</th></tr> </thead> <tbody> <tr> <th scope="row"><span class="mono text-faint">S1</span> Lakehouse migration · 4-step</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 7%, transparent)" title="80 enrolments"> 20.0%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 25%, transparent)" title="55 enrolments"> 23.6%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 16%, transparent)" title="81 enrolments"> 27.2%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 33%, transparent)" title="91 enrolments"> 12.1%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 25%, transparent)" title="76 enrolments"> 11.8%
+</td> </tr><tr> <th scope="row"><span class="mono text-faint">S2</span> GenAI readiness · signal-led</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 17%, transparent)" title="96 enrolments"> 17.7%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 15%, transparent)" title="52 enrolments"> 15.4%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 46%, transparent)" title="61 enrolments"> 34.4%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 11%, transparent)" title="63 enrolments"> 7.9%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 27%, transparent)" title="82 enrolments"> 22.0%
+</td> </tr><tr> <th scope="row"><span class="mono text-faint">S3</span> Data governance · DPDP / PDPA</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 4%, transparent)" title="83 enrolments"> 22.9%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 14%, transparent)" title="63 enrolments"> 15.9%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 2%, transparent)" title="81 enrolments"> 23.5%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 13%, transparent)" title="77 enrolments"> 10.4%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 18%, transparent)" title="89 enrolments"> 13.5%
+</td> </tr><tr> <th scope="row"><span class="mono text-faint">S4</span> Executive briefing invite · 5-step</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 46%, transparent)" title="74 enrolments"> 32.4%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 33%, transparent)" title="60 enrolments"> 25.0%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 10%, transparent)" title="73 enrolments"> 20.5%
+</td><td class="num mono dg-flag" style="background: color-mix(in srgb, var(--dg-bad) 61%, transparent)" title="96 enrolments"> 2.1%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 9%, transparent)" title="72 enrolments"> 15.3%
+</td> </tr><tr> <th scope="row"><span class="mono text-faint">S5</span> Genie trial follow-up</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 23%, transparent)" title="94 enrolments"> 16.0%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 2%, transparent)" title="66 enrolments"> 18.2%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 2%, transparent)" title="79 enrolments"> 22.8%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 14%, transparent)" title="78 enrolments"> 7.7%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 6%, transparent)" title="88 enrolments"> 18.2%
+</td> </tr><tr> <th scope="row"><span class="mono text-faint">S6</span> Partner co-sell · SI-led</th> <td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 12%, transparent)" title="89 enrolments"> 24.7%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 29%, transparent)" title="41 enrolments"> 12.2%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-bad) 40%, transparent)" title="75 enrolments"> 12.0%
+</td><td class="num mono dg-flag" style="background: color-mix(in srgb, var(--dg-good) 71%, transparent)" title="78 enrolments"> 15.4%
+</td><td class="num mono " style="background: color-mix(in srgb, var(--dg-good) 22%, transparent)" title="91 enrolments"> 20.9%
+</td> </tr> </tbody> </table> </div> </section>  <section class="dg-panel mt-4" data-tour="t-acc" aria-labelledby="acc-h"> <div class="dg-ph"> <h2 id="acc-h">Accounts to work now <span class="chip ml-2 align-middle">Real · public sources</span></h2> <a href="/demand-gen-play/report.html" class="link text-[12.5px]">Full scoring report &nearr;</a> </div> <ul class="dg-accs"> <li> <span class="dg-tier tA">Tier A</span> <div class="min-w-0"> <p class="text-[14.5px] font-medium">Indian Bank <span class="font-normal text-faint">· India · Post-decision unlock</span></p> <p class="dg-sig">Open tender (GEM/2026/B/7823086) for an on-premise data privacy governance and compliance platform. The tender states the bank is establishing an Enterprise Data Lakehouse.</p>  </div> <span class="mono text-[13px] text-muted">9.0</span> </li><li> <span class="dg-tier tB">Tier B</span> <div class="min-w-0"> <p class="text-[14.5px] font-medium">Hyundai Motor Group <span class="font-normal text-faint">· Korea · Post-decision unlock</span></p> <p class="dg-sig">Roughly ₩9tn committed to a Saemangeum AI data centre, with five group affiliates formally participating.</p>  </div> <span class="mono text-[13px] text-muted">5.6</span> </li><li> <span class="dg-tier tA">Tier A</span> <div class="min-w-0"> <p class="text-[14.5px] font-medium">Grab <span class="font-normal text-faint">· Singapore / SEA · Ambition versus governance</span></p> <p class="dg-sig">Grab&#39;s head of data and analytics names data quality and evaluation as ongoing challenges — in a Singapore EDB publication, in their own words.</p> <p class="dg-warn mt-1 text-[12px]">Verify before outreach</p> </div> <span class="mono text-[13px] text-muted">5.2</span> </li> </ul> </section>  <section class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12" data-tour="t-how"> <div class="dg-panel lg:col-span-7"> <div class="dg-ph"><h2>How it works</h2></div> <ol class="dg-flow"> <li><b>Data</b><span>accounts, contacts, sequences, emails, meetings</span></li> <li><b>6 SQL checks</b><span>each judged against its own market</span></li> <li><b>Agent ranks</b><span>act, watch, opportunity, fix data</span></li> <li><b>You approve</b><span>nothing is sent or changed before that</span></li> </ol> </div> <div class="dg-panel lg:col-span-5"> <div class="dg-ph"><h2>On Databricks</h2></div> <dl class="dg-stack"> <div><dt>Tables</dt><dd>Unity Catalog</dd></div><div><dt>Counting</dt><dd>Databricks SQL + a metric view, so “meeting” means held everywhere</dd></div><div><dt>Panels</dt><dd>AI/BI dashboard</dd></div><div><dt>Plain-English questions</dt><dd>Genie space on the same tables</dd></div><div><dt>The agent</dt><dd>Agent Bricks, reading the dashboard&#39;s queries and writing findings for review</dd></div> </dl> </div> </section> <p class="mt-5 max-w-3xl text-[12px] leading-[1.6] text-faint">
+The funnel is made up: 150 invented companies shaped like three months of APJ outbound, so the
+      method can be shown without anyone's real data. The accounts are real and sourced.
+</p>  <section class="dg-by mt-12"> <div class="min-w-0"> <p class="label">Built by</p> <p class="display mt-3 text-[1.9rem] leading-none">Lindsay Park</p> <p class="mt-3 max-w-sm text-[13.5px] leading-[1.6] text-muted">
+Strategy & operations in Singapore. Consulting, then in-house, now GLG.
+</p> <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]"> <a href="/" class="link">About me</a> <a href="/cv/Lindsay-Park-CV.pdf" class="link">CV (PDF)</a> <a href="https://www.linkedin.com/in/lindsay-s-park/" rel="noopener" class="link">LinkedIn</a> </div> </div> <dl class="dg-fit"> <div><dt>Programs</dt><dd>30+ engagements run end to end, from first call to readout. US$600K originated.</dd></div><div><dt>Measurement</dt><dd>Four years in audit. I don&#39;t ship a number I can&#39;t trace to its query.</dd></div><div><dt>Agents</dt><dd>Eight AI systems I run. I designed this one and built it with Claude Code.</dd></div><div><dt>APJ</dt><dd>Native Korean and Mandarin. Client work across Korea, India and wider APAC. Based in Singapore.</dd></div> </dl> </section> </div> <div class="dg-tourbar" id="dg-tourbar" hidden role="region" aria-label="Guided tour" aria-live="polite"> <div class="dg-tb-in"> <span class="mono dg-tb-n" id="dg-tb-n"></span> <p id="dg-tb-c"></p> <div class="dg-tb-ctl"> <button type="button" id="dg-tb-prev" aria-label="Previous step">&larr;</button> <button type="button" id="dg-tb-pause" aria-label="Pause">❚❚</button> <button type="button" id="dg-tb-next" aria-label="Next step">&rarr;</button> <button type="button" id="dg-tb-x" aria-label="Close the tour">✕</button> </div> </div> <div class="dg-tb-prog"><i id="dg-tb-bar"></i></div> </div>  </main> <footer class="border-t border-rule"> <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-10"> <p>&copy; 2026 Lindsay Park &middot; Singapore</p> <p class="max-w-md text-balance">
+Client names and figures on this site are disguised or stated as ranges where
+      the underlying work is confidential.
+</p> </div> </footer> <script>
+      // Reveal sections as they enter the viewport. Purely decorative:
+      // the `js` class is only set when this script runs, so with JS off
+      // or blocked everything stays visible.
+      (function () {
+        var targets = document.querySelectorAll("[data-reveal]");
+        if (!("IntersectionObserver" in window) || !targets.length) {
+          document.documentElement.classList.remove("js");
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+        );
+        targets.forEach(function (t) {
+          io.observe(t);
+        });
+      })();
+    </script> </body> </html>  <script>
+  // Approve / dismiss. Kept in this browser only: it shows the
+  // human-in-the-loop step, not a real action log.
+  (function () {
+    var KEY = "dg-decisions", state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    var cards = document.querySelectorAll(".dg-find");
+    var pending = document.getElementById("dg-pending");
+    function paint() {
+      var left = 0;
+      cards.forEach(function (c) {
+        var s = state[c.dataset.id];
+        c.classList.toggle("is-approved", s === "approved");
+        c.classList.toggle("is-dismissed", s === "dismissed");
+        var tag = c.querySelector(".dg-state");
+        if (s) { tag.hidden = false; tag.textContent = s === "approved" ? "· approved" : "· dismissed"; }
+        else { tag.hidden = true; left++; }
+      });
+      if (pending) pending.textContent = left;
+    }
+    cards.forEach(function (c) {
+      c.querySelectorAll("button[data-act]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = c.dataset.id, act = b.dataset.act;
+          state[id] = state[id] === act ? undefined : act;
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+          paint();
+        });
+      });
+    });
+    paint();
+  })();
+</script> <script>(function(){const steps = [{"t":"t-kpi","c":"Start with one number: 68% of accounts reached a meeting that actually happened. It counts companies, not emails."},{"t":"t-agent","c":"Every week an agent runs six SQL checks and ranks what needs a decision. It recommends; a person approves."},{"t":"t-f-seq-s4-japan","c":"Sequence 4 works everywhere except Japan: 2.1% replies there, against 10.9% for Japan's other sequences. Pause it in Japan only."},{"t":"t-grid","c":"Each cell is compared with its own market. Japan replies less to everything, so this is the fair way to spot a real problem."},{"t":"t-funnel","c":"Count booked meetings and Japan looks fine. Count meetings that were held and over a third of them disappear (34.5% no-shows)."},{"t":"t-f-ab-s2","c":"Variant B looks +34% better. At p = 0.17 that could still be luck, so the agent says keep testing."},{"t":"t-acc","c":"Real APJ accounts, scored from public signals like tenders and filings. These are worth working now."},{"t":"t-how","c":"Nothing goes out until a person approves, and every number opens its SQL. This is how I'd build it on Databricks."}];
+
+  // The guided tour: spotlights one panel at a time with a caption,
+  // advancing on its own like a short video. Start it with the button
+  // or by linking to this page with #tour.
+  (function () {
+    var bar = document.getElementById("dg-tourbar");
+    var cap = document.getElementById("dg-tb-c");
+    var num = document.getElementById("dg-tb-n");
+    var prog = document.getElementById("dg-tb-bar");
+    var pauseBtn = document.getElementById("dg-tb-pause");
+    var root = document.documentElement;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var STEP_MS = 7000, i = -1, timer = null, started = 0, left = STEP_MS, paused = false;
+
+    function el(s) { return document.querySelector('[data-tour="' + s.t + '"]'); }
+    function clear() { document.querySelectorAll(".dg-on").forEach(function (n) { n.classList.remove("dg-on"); }); }
+    function animate(ms) {
+      prog.style.transition = "none";
+      prog.style.width = ((STEP_MS - ms) / STEP_MS * 100) + "%";
+      void prog.offsetWidth;
+      prog.style.transition = "width " + ms + "ms linear";
+      prog.style.width = "100%";
+    }
+    function schedule(ms) {
+      clearTimeout(timer);
+      started = Date.now(); left = ms;
+      animate(ms);
+      timer = setTimeout(function () { go(i + 1); }, ms);
+    }
+    function go(n) {
+      if (n >= steps.length) { stop(); return; }
+      i = Math.max(0, n);
+      clear();
+      var target = el(steps[i]);
+      if (target) {
+        target.classList.add("dg-on");
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      }
+      cap.textContent = steps[i].c;
+      num.textContent = (i + 1) + " / " + steps.length;
+      paused = false; pauseBtn.textContent = "❚❚"; pauseBtn.setAttribute("aria-label", "Pause");
+      schedule(STEP_MS);
+    }
+    function start() { root.classList.add("dg-touring"); bar.hidden = false; go(0); }
+    function stop() {
+      clearTimeout(timer); clear(); root.classList.remove("dg-touring"); bar.hidden = true; i = -1;
+      if (location.hash === "#tour") history.replaceState(null, "", location.pathname);
+    }
+    function togglePause() {
+      if (paused) { paused = false; pauseBtn.textContent = "❚❚"; pauseBtn.setAttribute("aria-label", "Pause"); schedule(left); }
+      else {
+        paused = true; clearTimeout(timer); left = Math.max(400, left - (Date.now() - started));
+        var w = getComputedStyle(prog).width; prog.style.transition = "none"; prog.style.width = w;
+        pauseBtn.textContent = "▶"; pauseBtn.setAttribute("aria-label", "Play");
+      }
+    }
+
+    document.getElementById("dg-play").addEventListener("click", start);
+    document.getElementById("dg-tb-next").addEventListener("click", function () { go(i + 1); });
+    document.getElementById("dg-tb-prev").addEventListener("click", function () { go(i - 1); });
+    document.getElementById("dg-tb-x").addEventListener("click", stop);
+    pauseBtn.addEventListener("click", togglePause);
+    document.addEventListener("keydown", function (e) {
+      if (i < 0) return;
+      if (e.key === "Escape") stop();
+      else if (e.key === "ArrowRight") go(i + 1);
+      else if (e.key === "ArrowLeft") go(i - 1);
+    });
+    if (location.hash === "#tour") setTimeout(start, 600);
+  })();
+})();</script>
